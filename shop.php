@@ -106,13 +106,18 @@ foreach ($products as $product) {
               <div class="card-body">
                 <h5 class="card-title"><?= htmlspecialchars($product['product_name']) ?></h5>
                 <p class="card-text"><strong>Price:</strong> <?= number_format($product['price']) ?> MMK</p>
-                <form method="post" action="add_to_cart.php">
-                  <input type="hidden" name="product_id" value="<?= $product['id'] ?>">
-                  <input type="hidden" name="product_name" value="<?= $product['product_name'] ?>">
-                  <input type="hidden" name="price" value="<?= $product['price'] ?>">
-                  <input type="number" name="quantity" min="1" value="1" class="form-control mb-2" required>
-                  <button type="submit" class="btn btn-sm btn-success w-100">Add to Cart</button>
-                </form>
+                <?php if (isset($_SESSION['user'])): ?>
+                  <form method="post" action="add_to_cart.php">
+                    <input type="hidden" name="product_id" value="<?= $product['id'] ?>">
+                    <input type="hidden" name="product_name" value="<?= $product['product_name'] ?>">
+                    <input type="hidden" name="price" value="<?= $product['price'] ?>">
+                    <input type="number" name="quantity" min="1" value="1" class="form-control mb-2" required>
+                    <button type="submit" class="btn btn-sm btn-success w-100">Add to Cart</button>
+                  </form>
+                <?php else: ?>
+                  <input type="number" min="1" value="1" class="form-control mb-2" disabled>
+                  <button type="button" class="btn btn-sm btn-success w-100" onclick="alert('Please login or register first.');">Add to Cart</button>
+                <?php endif; ?>
               </div>
             </div>
           </div>
