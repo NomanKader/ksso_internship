@@ -1,0 +1,18 @@
+<?php
+function getDB() {
+    $host = "localhost";
+    $dbname = "tharaphu"; // change to your DB name
+    $username = "root";
+    $password = "";
+
+    try {
+        $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        return $pdo;
+    } catch (PDOException $e) {
+        die("Database Connection Failed: " . $e->getMessage());
+    }
+}
+define('IMAGE_BASE_URL', 'http://localhost/AdminProducts_1/AdminProducts/');
+
+?>
